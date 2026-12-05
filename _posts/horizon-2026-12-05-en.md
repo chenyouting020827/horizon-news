@@ -1,457 +1,344 @@
 # Horizon Daily - 2026-12-05
 
-> From 138 items, 19 important content pieces were selected
+> From 104 items, 14 important content pieces were selected
 
 ---
 
-1. [Did AI rediscover an ECC attack the NSA has known since 2015?](#item-1) ⭐️ 8.0/10
-2. [Anthropic Proposes Capability Measurement as a Way to Pace the AI Frontier](#item-2) ⭐️ 8.0/10
-3. [DbgOS: An Operating System Built Without Threads, Using the Actor Model](#item-3) ⭐️ 8.0/10
-4. [Nvidia delays quarterly 10-Q filing amid board probe of CEO Huang](#item-4) ⭐️ 8.0/10
-5. [Claude still falls for old jailbreak exploits, fueling debate on refusal training](#item-5) ⭐️ 7.0/10
-6. [CleanYourTV: Strip Ads and Bloatware from Android TV and Google TV](#item-6) ⭐️ 7.0/10
-7. [Noema Essay Warns of 'Intellectual Debt' Incurred by Generative AI](#item-7) ⭐️ 7.0/10
-8. [LLM Writes a 3D First-Person Game in 6502 Assembly for the Commodore 64](#item-8) ⭐️ 7.0/10
-9. [Practitioners Map the Spectrum From Full Vibe Coding to Close Review](#item-9) ⭐️ 7.0/10
-10. [Got PQC? Site Checks If Your HTTPS Already Speaks Post-Quantum](#item-10) ⭐️ 7.0/10
-11. [Tarides Releases Wax: A Readable Syntax for WebAssembly Text Format](#item-11) ⭐️ 7.0/10
-12. [Darling Details Steam and WebKit Progress, Eyes Mac OS 9](#item-12) ⭐️ 7.0/10
-13. [Jensen Huang pressed by US senators over Nvidia AI chip smuggling to China](#item-13) ⭐️ 7.0/10
-14. [Guide to finding and upgrading SSH and PGP keys to P-256, Ed25519 and Curve25519](#item-14) ⭐️ 6.0/10
-15. [Thunderbird reorganizes into Thunderbird Technologies Corporation](#item-15) ⭐️ 6.0/10
-16. [Unconfirmed Rumor Claims ECC P-256 Is Broken, Sparking Crypto Debate](#item-16) ⭐️ 6.0/10
-17. [CHUMPS Brings Volumetric Capture Into Open Source](#item-17) ⭐️ 6.0/10
-18. [Facepunch is rewriting Rust onto its own C# engine with a Vulkan-only renderer](#item-18) ⭐️ 6.0/10
-19. [Artist Pen-Plots Bitcoin's secp256k1 Elliptic Curve](#item-19) ⭐️ 6.0/10
+1. [Anthropic and OpenAI Issue Joint Statement on Cryptography Advances](#item-1) ⭐️ 9.0/10
+2. [DKIM Standardized in 2007, Right in the Middle of Debian's Weak-Key Era](#item-2) ⭐️ 8.0/10
+3. [OpenSSH switches default key type to ECDSA NIST P-384](#item-3) ⭐️ 8.0/10
+4. [Rumors sharpen of a discrete-log attack on elliptic curves](#item-4) ⭐️ 8.0/10
+5. [Blog Post Argues P-256 Elliptic Curve May Be Effectively Broken](#item-5) ⭐️ 8.0/10
+6. [Essay Argues Attention Costs $100k and Is Easily Bought](#item-6) ⭐️ 7.0/10
+7. [LessWrong essay accuses Anthropic of betraying its safety ideals](#item-7) ⭐️ 7.0/10
+8. [ESLint Maintainers Explain Why They Won't Rewrite in Rust](#item-8) ⭐️ 7.0/10
+9. [RSS Still Works: Hacker News Debates Chronological Feeds vs. Algorithms](#item-9) ⭐️ 6.0/10
+10. [Mistral Launches 'Vibe' Coding Agent and Renames Le Chat](#item-10) ⭐️ 6.0/10
+11. [Blogger argues the iOS/Android duopoly needs a third mobile OS](#item-11) ⭐️ 6.0/10
+12. [Brazil Orders Google to Pay for AI Fake Doctor Videos on YouTube](#item-12) ⭐️ 6.0/10
+13. [OpenBridge: an open design standard for industrial and maritime UIs](#item-13) ⭐️ 5.0/10
+14. [MI6 chief warns AI poses 'catastrophic risks' as Russian cognitive warfare nears home](#item-14) ⭐️ 5.0/10
 
 ---
 
 <a id="item-1"></a>
-## [Did AI rediscover an ECC attack the NSA has known since 2015?](https://an.dywa.ng/ecc.html) ⭐️ 8.0/10
+## [Anthropic and OpenAI Issue Joint Statement on Cryptography Advances](https://www.anthropic.com/news/joint-statement-cryptography) ⭐️ 9.0/10
 
-A blog post at an.dywa.ng argues that an AI model may have independently rediscovered a cryptanalytic attack on elliptic-curve cryptography that the NSA appears to have understood since its cryptic 2015 warning about "recent discoveries that impact the security of some cryptographic systems currently in use." The piece sparked a large Hacker News thread (728 points, 519 comments) in which cryptographers and engineers debated whether the claim is a genuine AI-driven breakthrough or an overinterpretation of a known result. If an LLM really produced a meaningful cryptanalytic insight, it would change how the security field treats AI as a research tool rather than just a coding assistant, and it would cast the NSA's 2015 guidance in a new light. The debate also matters practically, since elliptic-curve cryptography underpins TLS, messaging apps, and hardware key stores used by virtually everyone. The claim remains speculative rather than a confirmed result, and commenters noted that well-known ECC expert Alfred Menezes offered a more mundane explanation: an attack costing roughly (2^N)^(1/3) effort would break 256-bit curves for well-resourced states like the US or China while leaving 384-bit curves safe, and Bernstein and Lange had already published an algorithm with that complexity profile. Others questioned the article's stronger assertion that an LLM could reproduce all known mathematical results by November 2026.
+Anthropic and OpenAI published a joint statement acknowledging newly discovered cryptographic weaknesses that reportedly reduce the effective security of RSA and ECC, while deliberately withholding their methods and the exact discovery timelines. Both labs said they have restricted access to the findings and tightened security around their most capable models. RSA and ECC underpin TLS, code signing, secure messaging, and cryptocurrency wallets, so any credible reduction in their effective key strength forces defenders worldwide to reconsider migration timelines that were already compressed by post-quantum planning. That two leading AI labs made such a claim jointly — and then declined to show their work — makes this a potential paradigm shift in both cryptography and AI disclosure norms. No methods, proofs, or precise timelines were released, and the statement does not claim an immediate practical attack, so outside researchers cannot yet verify the result. Community speculation centers on a new algorithm that would cut the security of an N-bit elliptic curve key from roughly N/2 bits to N/3 bits, which would be a serious but not instantaneous break.
 
-hackernews · cbeuw · Dec 4, 16:00 · [Discussion](https://news.ycombinator.com/item?id=50762585)
+hackernews · aghuang · Dec 5, 17:22 · [Discussion](https://news.ycombinator.com/item?id=50775641)
 
-**Background**: Elliptic-curve cryptography (ECC) is a public-key approach that derives its security from the difficulty of the elliptic-curve discrete logarithm problem, letting it match RSA's security with much smaller keys — which is why P-256 and similar curves are ubiquitous on mobile and embedded devices. In August 2015 the NSA issued an unusual advisory about "recent discoveries" affecting some deployed cryptographic systems and moved away from its Suite B ECC recommendations, a statement many interpreted as preparation for quantum computers rather than a classical break. Since then, speculation has persisted that the agency knew of a non-quantum weakness in some curves, which is exactly the gap the AI claim tries to fill.
+**Background**: RSA and ECC are public-key cryptosystems used to establish secure connections and sign software; their strength is expressed in bits, where a 256-bit elliptic curve key provides roughly 128 bits of security (about N/2). Industry and governments have spent years planning a migration to post-quantum algorithms because of the "harvest now, decrypt later" threat, in which encrypted traffic is captured today to be broken by future machines. Responsible disclosure norms normally require giving vendors time to patch before publishing an attack, but those norms assume defenders can act on the information they are given.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://an.dywa.ng/ecc.html">Did AI rediscover a cryptographic attack NSA had known since 2015 ?</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic - curve cryptography - Wikipedia</a></li>
-<li><a href="https://blog.cryptographyengineering.com/2015/10/22/a-riddle-wrapped-in-curve/">A riddle wrapped in a curve – A Few Thoughts on Cryptographic ...</a></li>
+<li><a href="https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you">What This Week's Cryptography News Means for You</a></li>
+<li><a href="https://www.terra.security/blog/ai-did-not-break-rsa-2048">No, AI Did Not Break RSA-2048: What Actually Happened</a></li>
+<li><a href="https://codesigncert.com/blog/ai-cryptanalysis-rsa-ecc-post-quantum-certificates">AI Cryptanalysis, RSA and ECC: What Changes for Certificates</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Sentiment was largely skeptical: one commenter argued the NSA's "top secret" requirements being simply one step above industry recommendations (AES-128, P-256) is a natural posture rather than evidence of a secret break, and another doubted the accompanying claim about LLMs mastering all known mathematics by late 2026. Others found Menezes' (2^N)^(1/3) supposition plausible, and one shared a grad-school anecdote about an experienced professor's NSA stories from the DES era to illustrate how the agency has historically stayed ahead of public cryptanalysis.
+**Discussion**: Hacker News commenters were largely skeptical of the secrecy: bawolff argued that since both labs independently found the weakness, well-resourced adversaries likely could too, and that defenders need details to make sound risk decisions. GrantMoyer flagged an apparent contradiction between quoting Shafi Goldwasser on the futility of slowing legitimate research and then refusing to publish methods, ollin linked a hypothesis about the N/2-to-N/3 reduction, and istjohn worried that each frontier-model release could trigger years of security-upgrade delays.
 
-**Tags**: `#cryptography`, `#AI`, `#NSA`, `#elliptic-curve-cryptography`, `#security`
+**Tags**: `#cryptography`, `#AI safety`, `#responsible disclosure`, `#RSA/ECC`, `#industry announcement`
 
 ---
 
 <a id="item-2"></a>
-## [Anthropic Proposes Capability Measurement as a Way to Pace the AI Frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) ⭐️ 8.0/10
+## [DKIM Standardized in 2007, Right in the Middle of Debian's Weak-Key Era](https://dreamstation.systems/personal/dkimdebian.html) ⭐️ 8.0/10
 
-Anthropic published a research post arguing that frontier model capabilities can and should be measured directly, so that the overall pace of the AI frontier can be deliberately managed. The post is framed as a response to OpenAI's earlier proposal to treat pretraining loss (perplexity) as a measure of general intelligence and as a limiter on model capability. If the leading labs converge on a shared and measurable capability yardstick — effectively a "speed limit" — it would hand regulators and policymakers a concrete, quantitative knob for AI governance rather than a patchwork of benchmark scores. That could reshape how and when frontier models are released, affecting labs, downstream developers, and anyone subject to AI policy. The crux of the technical debate is whether pretraining loss is a valid proxy: it is cheap, continuous and easy to compare across labs, but it is highly sensitive to data mixture and can be driven down by training on model-generated text rather than by genuine capability gains. Anthropic also attributes recent capability growth primarily to swift algorithmic progress, a claim that some readers dispute in favor of reinforcement-learning scaling.
+A retrospective article argues that DKIM's standardization as RFC 4871 in 2007 landed squarely inside the 2006–2008 window when Debian's OpenSSL package produced predictable keys (CVE-2008-0166), so DKIM signing keys generated on affected systems were compromised from birth. Hanno Böck, author of the badkeys scanning tool, confirmed in the discussion that a significant number of affected mail hosts still exist even after his 2024 disclosures. DKIM keys are typically long-lived and their public halves are published in DNS, so a key created once during the vulnerable window can stay forgeable for years and silently undermine the email authentication of the domain that uses it. The persistence of such hosts years after public disclosure shows how slowly cryptographic debt in email infrastructure actually gets repaid. The Debian-specific OpenSSL patch stripped out seeding steps in md_rand.c, leaving only around 15 bits of entropy (roughly the process PID, 0–32767), which made every generated key brute-forceable from a tiny seed space. In practice, operational constraints such as legacy DNS providers rejecting TXT values longer than 255 characters have pushed many administrators to keep using 1024-bit DKIM keys for years, which compounds the exposure.
 
-hackernews · georgehill · Dec 4, 19:32 · [Discussion](https://news.ycombinator.com/item?id=50765700)
+hackernews · robinpie · Dec 5, 19:12 · [Discussion](https://news.ycombinator.com/item?id=50776787)
 
-**Background**: In AI policy discourse, "frontier models" means the most advanced general-purpose models available at any given moment, and "pacing the frontier" refers to the idea of deliberately slowing or throttling the advance of capabilities so that safety research and regulation can keep up. Pretraining loss (often expressed as perplexity) measures how well a language model predicts the next token in text; lower values mean the model fits its training data better, which makes it an appealing single-number proxy for capability. A persistent worry is benchmark contamination — evaluation questions or their answers leaking into training corpora, sometimes despite canary strings meant to flag and exclude such data — which inflates measured performance without reflecting real generalization.
+**Background**: DKIM (DomainKeys Identified Mail) lets a domain sign outgoing messages with a private key and publish the matching public key as a DNS TXT record, so receiving servers can verify the mail really came from that domain and was not altered in transit; it is one of the three pillars of modern email authentication alongside SPF and DMARC. CVE-2008-0166 was a Debian-specific bug in which an incorrect change to OpenSSL's pseudo-random number generator made all keys generated on Debian and Ubuntu systems between 2006 and 2008 predictable, compromising SSH, TLS and other keys. Because DKIM was being adopted at exactly that moment, some of the new signing keys ended up drawn from that tiny, enumerable key space, and tools such as badkeys now scan the internet for such known-compromised public keys.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.alignmentforum.org/posts/kSmHMoaLKGcGgyWzs/big-bench-canary-contamination-in-gpt-4">BIG-Bench Canary Contamination in GPT-4 — AI Alignment Forum</a></li>
-<li><a href="https://epoch.ai/benchmarks">AI benchmarks & capabilities | Epoch AI</a></li>
-<li><a href="https://huggingface.co/datasets/ISSAI-data-contamination/Modality-Project-Combined-Benchmarks">ISSAI- data - contamination /Modality-Project-Combined- Benchmarks ...</a></li>
+<li><a href="https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail">DKIM - Wikipedia</a></li>
+<li><a href="https://app.opencve.io/cve/CVE-2008-0166">CVE-2008-0166 - Vulnerability Details - OpenCVE</a></li>
+<li><a href="https://www.kb.cert.org/vuls/id/925211/">Debian and Ubuntu OpenSSL packages contain a predictable ... NVD-CVE-2008-0166 Predictable random number generator discovered in the Debian ... [SECURITY] [DSA 1571-1] New openssl packages fix ... - Debian Debian DSA-1571-1 : openssl - predictable random number generator GitHub - g0tmi1k/debian-ssh: Debian OpenSSL Predictable PRNG ...</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Hacker News commenters were broadly positive about Anthropic disclosing internal data, but split on the substance: one drew a cautionary analogy to the 1990s Japanese auto industry's "gentleman's agreement," which it argued led to stagnation and loss of the upmarket lead to European rivals and disruption by Chinese EVs. Others argued the metric is being viewed backwards, since AI-generated code and text increasingly pollute training sets and lower pretraining loss without implying greater capability, and some questioned Anthropic's claim that algorithmic progress has dominated recent gains over reinforcement learning. Several readers also noted that this follows OpenAI's perplexity proposal and that two leading labs plus Microsoft AI have now published perplexity figures, putting the spotlight on Google, Meta and others.
+**Discussion**: Commenters largely validate the article: Hanno Böck notes he flagged the timing in 2024 via his 16years.secvuln.info project and confirms affected hosts remain, while another reader links his DebConf 2024 talk on breaking DKIM. A mail-hosting engineer shares a practical angle — legacy registrars' 255-character TXT limit forced 1024-bit keys until a 2048-bit migration this year — and one commenter reacts with disbelief at the claim that 18 private keys were published in DNS.
 
-**Tags**: `#AI safety`, `#AI evaluation`, `#frontier models`, `#Anthropic`, `#AI policy`
+**Tags**: `#DKIM`, `#email security`, `#CVE-2008-0166`, `#Debian OpenSSL`, `#cryptographic keys`
 
 ---
 
 <a id="item-3"></a>
-## [DbgOS: An Operating System Built Without Threads, Using the Actor Model](https://www.timdbg.com/posts/dbgos-actor-model/) ⭐️ 8.0/10
+## [OpenSSH switches default key type to ECDSA NIST P-384](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8) ⭐️ 8.0/10
 
-TimDbg published a blog post describing DbgOS, a hobby operating system written from scratch in Rust that abandons threads entirely and relies on the Actor Model for all concurrency. Instead of shared memory and locks, the system is composed of independent actors that communicate purely through asynchronous message passing, which the author says yields strong data partitioning and the ability to hot-swap any module without losing state. The post is a concrete, working counter-example to the assumption that an OS kernel must be built around threads and locks, and it feeds into a long-running debate over whether message-passing concurrency can scale from application code down to the kernel itself. Its conclusions are relevant to anyone designing concurrent systems, from kernel developers to engineers working with Erlang/Elixir-style actor runtimes. Removing threads also removes data races and deadlocks by construction, but the design forces every interaction into an asynchronous request/response pattern, so state must be owned by exactly one actor at a time. The post notes that the model enables hot-swapping modules while preserving state, and commenters pointed out that linear-type or ownership-transferring messages could avoid physically copying data between actors.
+A commit in the OpenSSH portable tree (5b63da24d393ec5f08ec4371e09b692fc86587a8) changes the default key type produced by ssh-keygen from Ed25519 to ECDSA on the NIST P-384 curve. The change landed alongside a follow-up commit, 'Add support for composite ML-DSA 87 / ECDSA p384', which introduces hybrid post-quantum key support. Changing the default algorithm in a tool as widely deployed as OpenSSH affects essentially every new SSH key created on Linux, BSD and macOS systems, and it ripples outward through automation, hardware tokens and older servers that may not negotiate the new algorithm. It also signals that the SSH ecosystem is beginning its migration toward post-quantum-ready signatures. P-384 (secp384r1) provides roughly a 192-bit security level, one notch above P-256 and above Ed25519's ~128-bit level, and is the curve mandated in NSA's CNSA 1.0 suite; the adjacent composite scheme pairs ML-DSA 87 (the FIPS 204 lattice-based signature algorithm, formerly Dilithium) with ECDSA P-384, following the IETF draft for SSH composite signatures. Operators should note that not every endpoint or hardware authenticator supports ECDSA P-384, so newly generated default keys may fail against older or constrained devices.
 
-hackernews · ingve · Dec 4, 09:34 · [Discussion](https://news.ycombinator.com/item?id=50758542)
+hackernews · throw0101d · Dec 5, 12:51 · [Discussion](https://news.ycombinator.com/item?id=50772977)
 
-**Background**: The Actor Model, proposed by Carl Hewitt in the 1970s, treats each actor as the fundamental unit of computation: it holds private state, can create new actors, and communicates only by sending asynchronous messages to other actors' addresses, with no shared mutable memory. It underpins Erlang/OTP and Elixir, where lightweight processes with mailboxes provide fault tolerance, as well as Akka on the JVM. In a conventional OS, threads are the unit of scheduling and share an address space, which is precisely what makes locks and race conditions necessary.
+**Background**: OpenSSH is the dominant implementation of the SSH protocol used for remote logins, file transfer and Git access, and ssh-keygen is the tool that creates user key pairs. Its default key type has changed several times over the years — from RSA to Ed25519 (which became the default in OpenSSH 9.5) — and each change forces users to think about compatibility with both servers and hardware. Elliptic-curve cryptography (ECDSA) achieves equivalent security with much smaller keys than RSA, and NIST's P-384 curve is the higher-security option in that family. Post-quantum algorithms such as ML-DSA are being standardized and adopted now because signatures generated today could be forged retroactively by a future quantum computer, which is why hybrid 'composite' schemes mixing a classical and a post-quantum algorithm are emerging.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.timdbg.com/posts/dbgos-actor-model/">An OS with no threads - The Actor Model // TimDbg</a></li>
-<li><a href="https://tldr.tech/story/78862b6e-5616-420d-9810-3ea4283857cb">An OS with no threads - The Actor Model // TimDbg | TLDR</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Actor_model">Actor model - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/P-384">P-384 - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/ML-DSA">ML-DSA - Wikipedia</a></li>
+<li><a href="https://ftp.sjtu.edu.cn/pub/internet-drafts/draft-sun-ssh-composite-sigs-03.txt">ftp.sjtu.edu.cn/pub/internet-drafts/draft-sun-ssh- composite -sigs-03.txt</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were largely engaged but skeptical of the blanket non-blocking claim, noting that real actor systems usually reintroduce synchronous request/reply or RPC on top of one-way messages, which brings the classic blocking problems back. Others added historical depth — one reader traced queue-based actor-like designs back to 1970s COBOL programs with DAG-shaped dataflow — and recommended the panel discussion between Tony Hoare, Joe Armstrong and Carl Hewitt as essential viewing.
+**Discussion**: Commenters highlighted that the very next commit adds composite ML-DSA 87 / ECDSA P-384 support for FIPS-aligned, post-quantum-ready keys, and several read the default change as a response to suspicions about elliptic curves and 256-bit key sizes rather than a purely performance-driven choice. Practical concerns dominated: hardware keys such as YubiKey may need replacing, and one commenter advised backing up existing keys, testing against the oldest servers of each distribution, and appending the new key to authorized_keys before removing the old one. Another argued that Curve448 would be a better choice than P-384, citing its nothing-up-my-sleeve parameters and larger ~224-bit security margin, while a side thread drifted into speculation about quantum threats to Bitcoin wallets.
 
-**Tags**: `#actor model`, `#operating systems`, `#concurrency`, `#non-blocking`, `#systems design`
+**Tags**: `#OpenSSH`, `#cryptography`, `#security`, `#post-quantum`, `#ssh`
 
 ---
 
 <a id="item-4"></a>
-## [Nvidia delays quarterly 10-Q filing amid board probe of CEO Huang](https://www.theguardian.com/technology/2026/dec/04/nvidia-delays-filing-quarterly-report) ⭐️ 8.0/10
+## [Rumors sharpen of a discrete-log attack on elliptic curves](https://www.johndcook.com/blog/2026/12/05/dlp-attack/) ⭐️ 8.0/10
 
-Nvidia announced on Friday that it would miss the deadline for filing its Form 10-Q for the quarter ended 25 October, citing an ongoing board investigation into CEO Jensen Huang and potential export-control violations. The company said it could not complete the filing "without unreasonable effort or expense" given the circumstances surrounding the investigation. Nvidia is the central supplier of AI accelerators, so a governance crisis at the top of the company rattles the entire AI hardware supply chain and the investors who have priced in its dominance. A missed SEC filing and an investigation touching both the CEO and export controls raise questions about disclosure risk, potential regulatory penalties, and who is actually running the company day to day. The 10-Q is a mandatory quarterly report under Section 13 or 15(d) of the Securities Exchange Act of 1934, and the filing delay signals that auditors or the board could not yet sign off on the financials or related disclosures. Nvidia shares fell 2% in extended trading after an 8% drop during regular market hours, compounding the pressure on a stock that retail and institutional investors alike treat as an AI bellwether.
+John D. Cook published a blog post titled “dlp-attack” describing increasingly specific rumors of a discrete-logarithm attack on elliptic curves, and the item ignited a Hacker News debate over claims that Bitcoin key security could fall to roughly 85 bits and that wallets under $10M are “safe.” The linked post is thin and does not present a primary technical paper or a confirmed break. If substantiated, a practical elliptic-curve discrete-logarithm break would undermine the security assumptions behind Bitcoin’s secp256k1 keys, TLS, and many widely used signature schemes. Even unconfirmed rumors matter because they can push wallet providers, exchanges, and users to reassess key sizes, multisig policies, and migration plans. Commenters focused on whether the claimed attack applies to all discrete logarithm problems or only elliptic curves, and whether expensive per-curve precomputation can be amortized so that individual private-key recovery becomes cheap. They also questioned whether a 20-of-20 multisig meaningfully raises effective security and criticized Justin Drake’s quoted reassurance that “small wallets are safe” as logically dubious if large wallets are not safe.
 
-rss · The Guardian Business · Dec 4, 22:58
+hackernews · christophetd · Dec 5, 20:59 · [Discussion](https://news.ycombinator.com/item?id=50777765)
 
-**Background**: Publicly traded US companies must file a Form 10-Q with the Securities and Exchange Commission within a set period after each of the first three fiscal quarters, disclosing unaudited financials and material risk factors. Export controls are US Commerce Department rules that restrict which advanced chips — including Nvidia's data-center GPUs — can be sold to customers in countries such as China, and violations can carry severe civil and criminal penalties. When a filing cannot be completed on time, companies typically file a notification explaining the delay, which investors read as a red flag about internal controls.
+**Background**: Elliptic-curve cryptography bases its security on the elliptic-curve discrete logarithm problem: given a public point Q = kG, recovering the private scalar k is believed to be hard. For a 256-bit curve such as secp256k1, generic attacks are expected to take about 2^128 operations rather than 2^256. Bitcoin uses ECDSA and Schnorr signatures over secp256k1, while multisig requires several keys to authorize a transaction; precomputation can trade upfront work and storage for faster later attacks.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Form_10-Q">Form 10-Q - Wikipedia</a></li>
-<li><a href="https://www.investopedia.com/terms/1/10q.asp">SEC Form 10-Q: Definition, Deadlines for Filing, and Components Top Stories Form 10-Q - Investor.gov Form 10-Q | SEC Quarterly Report Filing + Example Form 10-Q - Wikipedia 2026 SEC quarterly reports Form 10-Q - EY SEC 3140 - Form 10-Q (quarterly report) - Viewpoint</a></li>
-<li><a href="https://www.aljazeera.com/economy/2026/11/19/us-signed-off-on-sales-of-nearly-900000-ai-chips-to-china-in-six-months">US signed off on sales of nearly 900,000 AI chips to... | Al Jazeera</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic - curve cryptography - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rainbow_table">Rainbow table - Wikipedia</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Nvidia`, `#AI chips`, `#corporate governance`, `#export controls`, `#semiconductor industry`
+**Discussion**: The Hacker News discussion was technically sharp and skeptical: commenters pressed for the attack’s exact scope, asked whether per-curve precomputation amortizes key recovery, and challenged the “small wallets are safe” reassurance. dang also linked a related 587-comment thread on a joint Anthropic/OpenAI statement about recent cryptography advances.
+
+**Tags**: `#cryptography`, `#elliptic-curves`, `#bitcoin`, `#discrete-log`, `#security`
 
 ---
 
 <a id="item-5"></a>
-## [Claude still falls for old jailbreak exploits, fueling debate on refusal training](https://spectrum.ieee.org/anthropic-ipo-security) ⭐️ 7.0/10
+## [Blog Post Argues P-256 Elliptic Curve May Be Effectively Broken](https://www.int08h.com/post/how-cooked-are-your-keys/) ⭐️ 8.0/10
 
-An IEEE Spectrum piece (framed around Anthropic's IPO and security posture) and an accompanying Hacker News thread with 281 points and 160 comments examine how Claude and other large language models remain vulnerable to long-known jailbreak exploits. The article's author personally describes finding seven ways to "jailbreak" LLMs into producing detailed recipes for Molotov cocktails and methamphetamine, plus advice on uranium enrichment. The story cuts to a central question for AI safety and policy: if refusal training can always be circumvented by sufficiently determined users, then safety claims based on model-level guardrails are weaker than vendors suggest. This matters for regulators, enterprises deploying these models, and labs like Anthropic whose safety-first branding is central to its business and now its public-market story. Commenters note that the specific harmful information is already freely available via open-weight "Heretic-Uncensored" models that have millions of downloads and run on consumer-grade hardware, meaning guardrail bypasses on closed models are not the only access path. That undercuts the practical value of perfecting refusal behavior in frontier models alone, and several readers instead argue for architectural safeguards such as human approval gates or a separate monitoring model issuing go/no-go signals per session.
+A blog post titled "Yes, P-256 is probably cooked" argues that the widely deployed P-256 elliptic curve may no longer provide its expected ~128-bit security level, and the claim sparked a 178-point, 89-comment Hacker News discussion. Neither the post nor the discussion presents a confirmed published attack, so the assertion remains speculative rather than a verified cryptographic break. P-256 (also known as secp256r1 or prime256v1) is the single most widely deployed elliptic curve, underpinning TLS, X.509 certificates, JOSE ES256, WebAuthn and DNSSEC, so any real weakening would affect a huge share of internet traffic and hardware tokens. Even an unconfirmed downgrade of its security margin matters because data captured today under P-256 could later be decrypted under a harvest-now-decrypt-later scenario. Commenters noted that the alleged weakening appears to be a "little b" break specific to elliptic curves — P-384 and RSA-2048 are said to remain acceptably safe in the same discussion — which is unusual because a genuine mathematical advance that kills 256-bit ECC but leaves 2048-bit RSA intact would be highly unexpected. The precise scope, mechanism and severity of the claimed attack are not established in the available material.
 
-hackernews · speckx · Dec 4, 18:03 · [Discussion](https://news.ycombinator.com/item?id=50764475)
+hackernews · int08h · Dec 5, 17:37 · [Discussion](https://news.ycombinator.com/item?id=50775795)
 
-**Background**: Refusal training is a post-training technique that teaches a model to decline harmful requests, typically by rewarding safe refusals on curated examples of disallowed prompts. A "jailbreak" is a prompt crafted to circumvent those refusals — for instance through role-play framing, obfuscation, or multi-turn manipulation — and such exploits have been documented against essentially every major commercial model for years. The debate in the thread is whether this is an inherently unsolvable adversarial problem, in which case security must be built around the model (defense-in-depth) rather than inside it.
+**Background**: Elliptic-curve cryptography (ECC) builds public-key schemes on the algebraic structure of elliptic curves over finite fields, allowing much smaller keys than RSA for equivalent security; a 256-bit curve like P-256 is designed to offer roughly 128 bits of security, comparable to RSA-3072. Because P-256 is standardized by NIST and baked into nearly every TLS stack, browser, phone and security key, its status is a foundational assumption for most of the web's encrypted traffic. A credible break would normally arrive as a published paper with reproducible cryptanalysis, so unconfirmed claims like this one are generally treated as rumor until vetted.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://arxiv.org/pdf/2410.13886">Refusal - Trained LLMs Are Easily Jailbroken</a></li>
-<li><a href="https://nhimg.org/glossary/refusal-training/">What Is Refusal Training ? Definition & Examples</a></li>
-<li><a href="https://github.com/Quincunx33/Uncensored-llm">GitHub - Quincunx33/Uncensored- llm : Jailbreak prompt research...</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic-curve cryptography</a></li>
+<li><a href="https://ecdsa.com/curves/p-256">P-256 elliptic curve: parameters and OIDs — ECDSA.com</a></li>
+<li><a href="https://csrc.nist.gov/csrc/media/events/workshop-on-elliptic-curve-cryptography-standards/documents/papers/session6-adalier-mehmet.pdf">Efficient and Secure ECC Implementation of Curve P-256</a></li>
 
 </ul>
 </details>
 
-**Discussion**: The Hacker News discussion is broadly skeptical that jailbreaking is solvable, with commenters calling the belief that it can be fixed a form of pretense given the contrary evidence. Several argue for defense-in-depth — building on the assumption the model will eventually be fooled — and one proposes a tiered design where an unfiltered model's output passes through a separate monitoring model that returns a go/no-go verdict, while others simply note they can jailbreak commercial assistants daily.
+**Discussion**: The Hacker News thread is skeptical but uneasy: one commenter calls it at most a "little b" break since P-384 and RSA-2048 are reportedly still considered fine, while another speculates a theoretical attack exists with partial weakening that labs expect to make practical within six months to a year. Others focus on the practical fallout, warning that any secret sent over HTTPS today could become plaintext later, lamenting a newly purchased YubiKey, and questioning whether 128-bit security was ever a comfortable margin.
 
-**Tags**: `#AI safety`, `#LLM security`, `#jailbreaking`, `#alignment`, `#AI policy`
+**Tags**: `#cryptography`, `#elliptic-curves`, `#P-256`, `#security`, `#NSA`
 
 ---
 
 <a id="item-6"></a>
-## [CleanYourTV: Strip Ads and Bloatware from Android TV and Google TV](https://cleanyour.tv/) ⭐️ 7.0/10
+## [Essay Argues Attention Costs $100k and Is Easily Bought](https://tornikeo.com/your-attention-costs-100k/) ⭐️ 7.0/10
 
-CleanYourTV has launched as a guide plus toolset for removing ads and preinstalled bloatware from Android TV and Google TV devices, and it drew strong Hacker News attention with roughly 389 points and 142 comments. The project walks users through connecting to their TV and disabling or replacing the sponsored, ad-filled components that ship with the stock firmware. Smart TV vendors increasingly monetize the living room through sponsored launcher rows and unremovable preinstalled apps, so a documented, no-root debloat path hands control of privacy and performance back to owners. Because it is immediately actionable and works on widely sold devices, it matters to anyone who bought a TV and found the software working against them. The workflow hinges on ADB (Android Debug Bridge): enabling developer mode, connecting over the network or USB, then disabling or uninstalling packages and swapping in alternative launchers or clients. The main caveats are that changes can be undone by OTA firmware updates and that vendor-side safeguards may block some automated, AI-assisted setup flows.
+Tornikeo published an essay titled "Your Attention Costs $100k" that uses the anecdote of a $100k marketing spend to argue that attention is an expensive, purchasable commodity and that startups can buy visibility and credibility rather than earn them organically. The piece traces how marketing orchestration works in practice, prompting a wide-ranging debate on Hacker News about paid attention and platform manipulation. The essay offers a provocative lens on how startup marketing and platform dynamics actually work, raising the question of whether visible traction reflects real merit or orchestrated spend. It matters to founders, investors, and platform users because if attention can be reliably bought, then the signals people use to judge products and credibility become far less trustworthy. The article is commentary rather than a technical breakthrough, and it uses a specific dollar figure ($100k, now cited at $200k in the discussion) as the threshold for buying consideration. Its central caveat is that the effect is not one big obvious manipulation but many small, individually plausible moves that together create the impression of organic momentum.
 
-hackernews · kls0e · Dec 4, 15:44 · [Discussion](https://news.ycombinator.com/item?id=50762368)
+hackernews · tornikeo · Dec 5, 10:41 · [Discussion](https://news.ycombinator.com/item?id=50772169)
 
-**Background**: Android TV and Google TV are Google's smart TV platforms built on Android, and their stock launcher surfaces sponsored content while many bundled apps cannot be removed through the normal UI. ADB is a command-line debugging tool shipped with the Android SDK that lets a computer talk to a device over USB or TCP, install and uninstall apps, and run shell commands, which is why it is the standard lever for debloating. Community replacements such as the FLauncher launcher (around since 2021) and the SmartTube YouTube client (around since 2020) long predate the current wave of AI-assisted setup.
+**Background**: The attention economy is an approach that treats human attention as a scarce commodity, applying economic theory to information management as countless apps, platforms, and notifications compete for the same limited resource. Because digital platforms dominate media consumption and everyday communication, they have also become the prime vehicles for manipulation, including fabricated personas and coordinated amplification. Hacker News itself uses a ranking algorithm that balances upvotes against time, which is why questions about how "organic" a given post's traction really is tend to surface in discussions of this kind.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Android_Debug_Bridge">Android Debug Bridge - Wikipedia</a></li>
-<li><a href="https://developer.android.com/tools/adb">Android Debug Bridge (adb) | Android Studio | Android Developers</a></li>
-<li><a href="https://en.wikipedia.org/wiki/LG_webOS">LG webOS</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Attention_economy">Attention economy - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Internet_manipulation">Internet manipulation - Wikipedia</a></li>
+<li><a href="https://medium.com/hacking-and-gonzo/how-hacker-news-ranking-algorithm-works-1d9b0cf2c08d">How Hacker News ranking algorithm works | by Amir... | Medium</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters warn that asking Codex or Claude to perform the setup may trip provider safeguards and get accounts banned, though plain ADB commands generally do not, and several people report successfully cleaning devices with Claude. Others point to LG webOS equivalents (webOS Homebrew, CleanYourTV-WebOS, Glasshouse), share tips on having an AI agent rewrite sluggish TV settings such as brightness and color for a low-sensory, migraine-friendly setup, and note that FLauncher and SmartTube have delivered ad-free viewing for years without AI — with the concern that easy access may push vendors to start restricting it.
+**Discussion**: Commenters were split and probing: one offered a devil's-advocate take that a $100k spend could act as a "proof of stake" signaling real commitment in an era of throwaway AI-generated repos, while others questioned how organic high-profile launches like Jev were on HN and described a vague discomfort at many small marketing moves adding up. A self-described AI startup CEO using a throwaway account confirmed that such services work, saying roughly 80% of his company's cash burn goes to advertising and that these channels rank among the most effective for signups and VC interest.
 
-**Tags**: `#android-tv`, `#debloat`, `#privacy`, `#adb`, `#smart-tv`
+**Tags**: `#attention-economy`, `#marketing`, `#startups`, `#platform-manipulation`, `#hacker-news`
 
 ---
 
 <a id="item-7"></a>
-## [Noema Essay Warns of 'Intellectual Debt' Incurred by Generative AI](https://www.noemamag.com/intellectual-debt-after-generative-ai/) ⭐️ 7.0/10
+## [LessWrong essay accuses Anthropic of betraying its safety ideals](https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals) ⭐️ 7.0/10
 
-Noema Magazine published an essay arguing that heavy reliance on generative AI accumulates 'intellectual debt'—deferred costs in understanding, expertise, maintenance, and judgment—and likens this to both technical debt in software and physical debt in the economy. The piece drew substantial attention, racking up 462 points and 341 comments in community discussion. The essay reframes AI adoption as a borrowing decision rather than a pure productivity gain, which matters for engineers, researchers, and organizations deciding how deeply to embed AI in their workflows. It pushes the debate beyond capability benchmarks toward the long-term costs of eroded human expertise and the burden of maintaining systems nobody fully understands. The analysis distinguishes several forms of hidden cost—lost understanding of how things work, atrophied expertise and taste, and the future maintenance burden of AI-assisted code—while remaining a philosophical essay rather than reporting new technical results. It explicitly draws parallels to technical debt and to the physical debt analogy raised in discussion, where once-valued human strength lost economic utility.
+A LessWrong essay titled "Anthropic is not living up to its ideals" argues that the AI lab's public safety rhetoric is drifting away from its stated commitments, and the post subsequently drew a large Hacker News thread of roughly 219 points and 148 comments. The debate centered on whether Anthropic's warnings about catastrophic AI risk are sincere or partly a competitive and marketing posture. Anthropic has positioned itself as the safety-focused counterweight among frontier labs, so accusations that its conduct diverges from its messaging directly affect how much weight policymakers, researchers, and customers give to its risk warnings. The episode also illustrates a broader tension in the AI industry, where commercial pressure and calls for caution are increasingly voiced by the same companies. The piece is an argumentative essay rather than a technical disclosure, and the dispute hinges on interpretation of Anthropic's public statements rather than on documented incidents. Commenters diverged sharply, with some framing the apparent inconsistency as unavoidable given messy reality, others invoking Manhattan Project-style arms-race logic, and at least one citing fiduciary duty as the real explanation.
 
-hackernews · theanonymousone · Dec 4, 07:24 · [Discussion](https://news.ycombinator.com/item?id=50757517)
+hackernews · eatitraw · Dec 5, 20:43 · [Discussion](https://news.ycombinator.com/item?id=50777628)
 
-**Background**: Technical debt is a long-standing software engineering metaphor, popularized by Ward Cunningham, for shortcuts taken today that must be repaid later through extra maintenance and refactoring work. Generative AI tools such as large language models let people produce code, text, and designs quickly from natural-language prompts, often without fully understanding the output. The essay's 'intellectual debt' framing extends this borrowing logic to human knowledge itself, asking who will pay the cost when the understanding behind AI-assisted work is never actually acquired.
+**Background**: LessWrong is a community blog and forum founded in 2009 by Eliezer Yudkowsky that became the main hub of the online rationalist movement, with a heavy focus on reasoning and AI alignment. Much of the early AI-safety field grew out of this community, and its members are among the most vocal critics of frontier labs. Anthropic was founded in 2021 by former OpenAI researchers and has made safety and interpretability research central to its public identity, while also competing commercially with other large model developers.
 
-**Discussion**: Commenters largely praised the essay as one of the most insightful AI philosophy pieces in years, while debating who must repay the debt: one argued AI agents rather than humans will handle future maintenance and evolution, so humans may never need to pay it. Others reported a more personal cost, saying their own taste and design judgment are eroding as they iterate on LLM output instead of developing their own vision, while one dissenting commenter said this did not match their own experience of no longer writing code.
+<details><summary>References</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/LessWrong">LessWrong - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rationalist_community">Rationalist community - Wikipedia</a></li>
 
-**Tags**: `#generative-ai`, `#intellectual-debt`, `#software-engineering`, `#AI-and-society`, `#expertise`
+</ul>
+</details>
+
+**Discussion**: Sentiment in the comments was largely skeptical of Anthropic: one user said they had cancelled their personal subscription because the company had "completely lost my trust," and another argued the question was never in doubt given fiduciary duty. Others pushed back, contending that contradictory-sounding statements are unavoidable in a messy reality and that Manhattan Project-style logic means building a powerful AI may be the only way to contain rivals.
+
+**Tags**: `#AI safety`, `#Anthropic`, `#AI governance`, `#corporate ethics`, `#Hacker News discussion`
 
 ---
 
 <a id="item-8"></a>
-## [LLM Writes a 3D First-Person Game in 6502 Assembly for the Commodore 64](https://github.com/needlestack/lest-c64) ⭐️ 7.0/10
+## [ESLint Maintainers Explain Why They Won't Rewrite in Rust](https://github.com/eslint/eslint/discussions/21626) ⭐️ 7.0/10
 
-A GitHub repository called lest-c64, published by user needlestack, contains a first-person 3D game for the Commodore 64 whose 6502 assembly source code was generated by a large language model rather than written by hand. The project reached the front page of Hacker News with 94 points and 31 comments, where readers both played it and debated how it was produced. Generating working 6502 assembly is a much harder test of code-generation ability than writing Python or JavaScript, because the model must respect severe memory, cycle and register constraints with no compiler or runtime to fall back on. A functioning demo suggests LLMs could become useful assistants for retro-computing, demoscene and other highly constrained low-level programming niches where few experts remain. Commenters point out the C64's extremely tight budget, with only 64 KB of total addressable memory shared between program and framebuffer, so a raycaster-style 3D view has to be squeezed out of very few bytes and CPU cycles. One reader also wondered aloud whether a hand-crafted character map and pure text mode could achieve the same effect, and another joked about the game's ESDF control scheme instead of the usual WASD.
+An ESLint GitHub discussion (issue #21626) in which the project's maintainers publicly respond to the recurring request to rewrite ESLint in Rust has drawn widespread attention, including a Hacker News thread with over 200 comments. The maintainers argue that a full rewrite would alienate their volunteer contributor base, break the JavaScript-based plugin ecosystem, and lose the feedback loop of using ESLint on its own codebase. This is the canonical maintainer answer to the "rewrite it in Rust" question that now follows nearly every mature JavaScript tool, and it lays out the real costs of language migration for a project with a huge plugin ecosystem and an unpaid volunteer team. It also frames the practical alternative: instead of rewriting, users who need raw speed can adopt Rust-based tools like Oxlint while ESLint focuses on incremental JavaScript optimizations. According to coverage of the thread, the maintainers point to JavaScript-level performance work such as a new AST traversal that cut runtime by 9-10%, plus selective use of Rust rather than a wholesale rewrite. The plugin API is the key constraint: ESLint plugins ship JavaScript code rather than mere data, so a Rust core could not run them without a costly compatibility layer.
 
-hackernews · cyril-crutches · Dec 4, 19:33 · [Discussion](https://news.ycombinator.com/item?id=50765708)
+hackernews · ksec · Dec 5, 13:19 · [Discussion](https://news.ycombinator.com/item?id=50773224)
 
-**Background**: The Commodore 64 was released in 1982 and is built around the 6502 family of 8-bit CPUs (specifically the 6510), running at roughly 1 MHz with 64 KB of RAM; the same instruction set family powers the Apple II, Atari 800 and NES. Assembly language is the lowest-level human-readable form of programming, with each instruction mapping almost one-to-one onto a CPU opcode, which makes it verbose, error-prone and slow to write by hand. Raycasting is a classic technique for faking a 3D first-person view by casting one ray per screen column against a 2D map, popularized by Wolfenstein 3D and well suited to weak hardware. Retro-porting, the practice of bringing modern or other-platform software onto vintage machines under severe constraints, has become a small but active hobbyist scene.
+**Background**: ESLint is a widely used static analysis tool that flags problems in JavaScript and TypeScript code, and much of its behavior comes from community-authored plugins. "Rewrite it in Rust" has become a common internet refrain as Rust-based tooling (bundlers, compilers, formatters, linters) has shown large speed gains over JavaScript equivalents. Oxlint, part of the Rust-based Oxc ("Oxidation Compiler") project, is the most prominent Rust linter aimed at JavaScript and TypeScript and offers ESLint migration support.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://archive.org/stream/pai6502we/ProgrammingAndInterfacing6502WithExperiments_djvu.txt">Full text of "Programming &Interfacing the 6502 , with Experiments"</a></li>
-<li><a href="https://www.osnews.com/story/136439/retro-porting-to-os-2-1-0/">Retro - porting to OS/2 1.0 – OSnews</a></li>
+<li><a href="https://github.com/eslint/eslint/discussions/21626">Why not rewrite ESLint in Rust? - GitHub</a></li>
+<li><a href="https://oxc.rs/docs/guide/usage/linter">Oxlint | The JavaScript Oxidation Compiler</a></li>
+<li><a href="https://zeli.app/story/50773224">ESLint's maintainer explains why a Rust · 32 HN comments | Zeli</a></li>
 
 </ul>
 </details>
 
-**Discussion**: The dominant sentiment was impressed but skeptical about provenance: the top commenter guessed the concept was already in the model's training set and linked to Wayout, an early first-person 3D game for Atari 8-bit computers, while another reader pointed to SquareDoom, an AI-assisted Doom port for the C64. Others were simply delighted, with one commenter reporting they got a few levels in and had fun, and another praising the character-map/text-mode rendering idea they had long wanted to try.
+**Discussion**: Commenters were broadly sympathetic to the maintainers but divided on principles: Josh Triplett, speaking as a Rust project member, asked users not to pester maintainers about Rust rewrites, while others argued that JS-based development tooling was a mistake given how inefficient it becomes at CI scale. Several users pushed back on "fast enough" reasoning, insisting a faster program is simply a better one, and some flatly complained that ESLint is slow.
 
-**Tags**: `#LLM code generation`, `#Commodore 64`, `#6502 assembly`, `#retro computing`, `#3D rendering`
+**Tags**: `#eslint`, `#rust`, `#javascript`, `#developer-tools`, `#open-source-maintenance`
 
 ---
 
 <a id="item-9"></a>
-## [Practitioners Map the Spectrum From Full Vibe Coding to Close Review](https://dmitryfrank.com/articles/ai_for_coding_in_2026) ⭐️ 7.0/10
+## [RSS Still Works: Hacker News Debates Chronological Feeds vs. Algorithms](https://toolbox.rss.here.now/) ⭐️ 6.0/10
 
-Dmitry Frank published an article, "AI for coding in 2026," that frames AI-assisted development as a continuum ranging from fully delegated "vibe coding" to tightly reviewed human-in-the-loop work, rather than a binary pro-or-anti-AI choice. The piece sparked a Hacker News discussion with roughly 134 upvotes and 86 comments in which working developers described the specific review habits they have settled into. As LLM coding agents become a normal part of professional engineering, teams need shared language and norms for deciding how much human review is enough, and this thread shows practitioners converging on graduated trust instead of blanket enthusiasm or rejection. The nuance matters because review intensity directly affects code quality, security exposure, and how much velocity teams actually gain from AI tooling. Commenters contributed refinements the article's framing did not cover, notably "vibe-reduce" — letting an agent produce a rough but working solution and then iteratively tightening it until it is something you would put your name on — and "vibe search," using agentic search and research capabilities on a codebase without letting the agent write code. Several noted that review intensity drops fastest for throwaway personal apps, where functional behavior matters far more than internal quality.
+A Hacker News discussion titled "RSS Still Works" (linking to a small RSS toolbox site) gathered roughly 180 points and 74 comments, with participants sharing self-built feed readers and making the case for chronological, low-noise news consumption over algorithmic aggregators. Several commenters plugged their own projects, including a reader with tags and filters that can be trained on the user's preferences and one that strips inflammatory headlines via built-in sentiment analysis. The thread is another data point in the ongoing backlash against engagement-optimized discovery feeds, showing that a segment of technically inclined users still prefers user-controlled ranking over platform curation. It also matters for publishers and developers, because the recurring complaint that many sites no longer expose usable feeds directly affects how much of the web remains reachable through open syndication. Commenters repeatedly noted that the biggest practical limitation of RSS today is availability rather than tooling: many sources either never offered a feed or have stopped exposing a usable one, citing Reddit as an example. Others highlighted cheap small models (one cited Claude Haiku) as making personal, self-defined ranking and discovery algorithms feasible at low cost, while one project deliberately avoids running an LLM and relies on deterministic categorization instead.
 
-hackernews · dimonomid · Dec 4, 16:33 · [Discussion](https://news.ycombinator.com/item?id=50763084)
+hackernews · DeepLogin · Dec 5, 21:37 · [Discussion](https://news.ycombinator.com/item?id=50778105)
 
-**Background**: "Vibe coding" is a loosely defined term popularized in early 2025 to describe prompting an AI tool to generate software while accepting the output largely without inspecting it. LLM-based coding agents go further than autocomplete: they can read a repository, run commands, and edit multiple files autonomously, which is why questions of review and trust have become central. The article argues that real practice sits between the two extremes, with developers dialing oversight up or down depending on stakes.
+**Background**: RSS (Really Simple Syndication) is an open XML format that lets a website publish its latest items in a machine-readable list, which a feed reader can poll and display. Because a reader simply lists items in the order they were published, it offers a chronological, subscription-only alternative to algorithmic feeds that rank content by predicted engagement. The discussion is closely tied to the IndieWeb and "small web" movements, which encourage publishing on your own site and syndicating outward rather than ceding distribution to corporate social platforms.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands: OpenHands: AI-Driven Development ...</a></li>
-<li><a href="https://lumenalta.com/insights/how-ai-pair-programming-compares-to-traditional-code-review-models">How AI pair programming compares to traditional code review models</a></li>
-<li><a href="https://arxiv.org/html/2607.05659">Agents with Feelings? Personality and Emotion in Multi- Agent ...</a></li>
+<li><a href="https://talks.jvt.me/indieweb/slides/">The IndieWeb Movement : Owning Your Data and Being the Change...</a></li>
+<li><a href="https://kevinboone.me/web-adjacent.html">Kevin Boone: Small web, IndieWeb , Gemini… A guide to the retro-web</a></li>
 
 </ul>
 </details>
 
-**Discussion**: The discussion was largely constructive rather than polarized. One developer said they still review closely at work but increasingly care about behavior over internals for personal apps, while another described the "vibe-expand then vibe-reduce" pattern of letting an agent draft a bad solution and then tightening it with very specific instructions. A more skeptical commenter argued that AI usage begets more AI usage and works best in human-written codebases whose patterns act like lane lines, and another framed the whole debate as rooted in identity concerns over who counts as a "real developer."
+**Discussion**: Sentiment was broadly positive, with one commenter noting they had reached the article itself via RSS and praising chronological ordering for surfacing news sooner. Builders dominated the thread, presenting readers with trainable filters, sentiment-based headline removal and cross-outlet deduplication, and several framed the appeal as reduced "cognitive noise" and lower addictiveness — one even joked that a less addictive reader makes a terrible product. The main counterpoint raised was that many sources no longer expose usable feeds.
 
-**Tags**: `#AI-assisted coding`, `#vibe coding`, `#software engineering`, `#LLM agents`, `#developer workflows`
+**Tags**: `#RSS`, `#feed readers`, `#indie web`, `#information overload`, `#personalization`
 
 ---
 
 <a id="item-10"></a>
-## [Got PQC? Site Checks If Your HTTPS Already Speaks Post-Quantum](https://www.gotpqc.com/) ⭐️ 7.0/10
+## [Mistral Launches 'Vibe' Coding Agent and Renames Le Chat](https://mistral.ai/products/vibe/) ⭐️ 6.0/10
 
-A new web tool at gotpqc.com lets anyone test whether a given HTTPS endpoint already negotiates post-quantum key exchange during the TLS handshake. The site was submitted to Hacker News and drew a 155-comment thread covering the framing of the PQC migration, IoT hardware limits, and alternative verification tools. Post-quantum readiness is shifting from a research topic to an operational checklist for anyone running TLS endpoints, and a one-click check lowers the barrier to finding out where an organization actually stands. It lands as major players such as Let's Encrypt and Cloudflare publish PQC roadmaps, making "are we quantum-safe yet?" a question ordinary web teams now have to answer. The check is essentially a handshake probe that reports whether the server selected a hybrid post-quantum group, but it says nothing about certificate signatures, which remain classical for now. Commenters noted that equivalent information is already available from Qualys SSL Labs, from Firefox's Developer Tools (F12 → Network → Security tab), and from at least one similarly named clone site posted the same morning.
+Mistral has launched "Vibe", pitched as a coding agent for "chonky codebases" and long-horizon tasks, and confirmed in its FAQ that Le Chat is now Vibe, with existing conversations, settings and plans carrying over. The product spans a web app at chat.mistral.ai plus an open-source terminal CLI (mistralai/mistral-vibe) and a VS Code extension. The move turns Mistral's consumer chatbot into a unified work-and-code agent, putting it directly against Claude Code and other coding agents from US labs. For European developers and enterprises, the draw is that Mistral's own models plus third-party open models like GLM and DeepSeek are hosted on servers in Europe, which matters for data-sovereignty requirements. The Vibe CLI is open source, installable on macOS and Linux, and reads code, edits files and runs commands while asking before risky actions; the web version also exposes third-party models alongside Mistral's own. On the Artificial Analysis Coding Agent Index, Vibe with Mistral Large 4 (High) scores 41, only slightly above the median of 40, so the pitch is positioning and workflow rather than a clear capability leap.
 
-hackernews · owenthejumper · Dec 4, 11:50 · [Discussion](https://news.ycombinator.com/item?id=50759568)
+hackernews · doener · Dec 5, 15:38 · [Discussion](https://news.ycombinator.com/item?id=50774578)
 
-**Background**: Post-quantum cryptography (PQC) refers to algorithms designed to resist attacks from future quantum computers, with ML-KEM (a lattice-based key encapsulation mechanism) emerging as the standard choice for key exchange. Because PQC algorithms are newer and less battle-tested, TLS 1.3 deployments use hybrid key agreement such as X25519MLKEM768, which combines a classical ECDHE exchange with ML-KEM so that traffic stays safe unless both are broken. The tool checks for exactly this kind of hybrid negotiation, which requires no change to certificates and can be rolled out on the server side alone.
+**Background**: Le Chat is Mistral's ChatGPT-style assistant, launched as a European alternative to US and Chinese chatbots and famously racking up about 1 million app installs within two weeks. A coding agent is a system that pairs an LLM's reasoning with tools and an execution environment, so it can inspect a repository, modify files and run commands rather than just suggest snippets. "Chonky" is developer slang for something large and unwieldy, here referring to big, complex codebases that strain an agent's context and navigation abilities.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc10024.html">RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key ...</a></li>
-<li><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare will be fully post - quantum in 2027 | Cloudflare Blog</a></li>
-<li><a href="https://www.nxp.com/docs/en/white-paper/POSTQUANCOMPWPA4.pdf">Post-Quantum Cryptography: Migration Challenges for Embedded ...</a></li>
+<li><a href="https://mistral.ai/products/vibe/">Mistral Vibe (formerly Le Chat) - AI chat and coding agent</a></li>
+<li><a href="https://github.com/mistralai/mistral-vibe">GitHub - mistralai/ mistral - vibe : Minimal CLI coding agent by Mistral</a></li>
+<li><a href="https://artificialanalysis.ai/agents/coding-agents/mistral-vibe">Mistral Vibe : Coding Agent Index Score... | Artificial Analysis</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were broadly interested but split on framing: one argued the current push risks muddying the purpose of PQC when the underlying problem may really be specific to ECC rather than a quantum breakthrough. Others raised the practical burden on IoT and embedded devices whose hardware accelerators and tiny CPUs will become obsolete, and several pointed to cheaper ways to check readiness, including SSL Labs and Firefox dev tools.
+**Discussion**: Hacker News commenters were split: several praised Mistral as "good enough" for everyday development and valued having a European-hosted option free of dependence on OpenAI or Anthropic, while others said the landing page was so oblique they could not tell what the product actually was and suspected a harness rebrand. One user testing the VS Code extension against Claude Code found chat roughly equivalent but deep research faster on Mistral and more thorough on Claude.
 
-**Tags**: `#post-quantum cryptography`, `#TLS/HTTPS`, `#security`, `#quantum computing`, `#web tooling`
+**Tags**: `#mistral`, `#ai-coding-agents`, `#llm-tooling`, `#developer-tools`, `#product-launch`
 
 ---
 
 <a id="item-11"></a>
-## [Tarides Releases Wax: A Readable Syntax for WebAssembly Text Format](https://tarides.com/blog/2026-11-26-wax/) ⭐️ 7.0/10
+## [Blogger argues the iOS/Android duopoly needs a third mobile OS](https://blog.ovalerio.net/archives/3359) ⭐️ 6.0/10
 
-Tarides has introduced Wax, an alternative syntax for WebAssembly's text format (WAT) that is designed to be far more human-friendly than the standard S-expression form. The more unusual feature is that Wax also supports the reverse direction, lifting WAT back up into a higher-level representation rather than only compiling downward. Anyone who has hand-inspected or patched a Wasm module knows how painful raw WAT is, so a more legible surface syntax lowers the barrier for debugging, teaching, and tooling work around WebAssembly. The reverse arrow matters most for compiler engineers, because conventional compilers only run one way and a WAT-to-high-level path opens up decompilation and analysis workflows. Wax swaps the heavily parenthesized S-expression grammar for a more conventional syntax; as the discussion notes, the parentheses only make the top-level parser slightly simpler, which is a marginal share of a parser's overall work. It is also worth remembering that WAT is normally a serialization target emitted by tools such as wasm-tools and wasm2wat, not something most developers author by hand.
+A blog post on ovalerio.net argues that the iOS/Android duopoly stifles competition and that a genuine third mobile OS option is needed, prompting a 47-comment Hacker News discussion (72 points). Commenters moved quickly from the abstract argument to concrete obstacles such as app-ecosystem lock-in, open protocols, and hardware drivers for Linux-based phones. The mobile OS is the main chokepoint of the modern software economy: app stores, APIs and default services determine what developers can build and what users can install. If nothing can break that duopoly, the argument goes, competition in mobile apps, payments and services stays bounded by rules set by two companies, affecting both developers and everyday users. Commenters argued the bar for a new platform is not a 20,000-app store but the roughly 100 apps that 90% of users actually depend on — and those are often tied to proprietary APIs on iOS and Android. Others pointed out that a Linux-based phone is blocked less by software than by hardware drivers, which require cooperation from device manufacturers, while hobbyist projects like the PinePhone and Ubuntu Touch remain niche.
 
-hackernews · theanonymousone · Dec 4, 15:12 · [Discussion](https://news.ycombinator.com/item?id=50761885)
+hackernews · brazukadev · Dec 5, 19:30 · [Discussion](https://news.ycombinator.com/item?id=50776982)
 
-**Background**: WebAssembly is a portable binary instruction format for a stack-based virtual machine, supported by all major browsers and increasingly used outside the browser. Because the binary format is not readable by humans, the spec defines a textual counterpart, WAT (WebAssembly Text Format), which uses Lisp-style S-expressions and can be converted to and from the binary with tools like wat2wasm and wasm2wat. Tarides is a company best known for its work on the OCaml language and the MirageOS unikernel project, and it frequently publishes research on compiler and runtime tooling.
+**Background**: Mobile operating systems are dominated by Android and iOS, with essentially no third platform holding meaningful market share worldwide. A key reason is ecosystem lock-in: once a user's apps, purchases, cloud data and wearables are tied to one platform, switching costs become very high, and developers concentrate on the two platforms that have users. Past attempts at alternatives include Linux-based systems such as Ubuntu Touch and the PinePhone, which run open-source OSes but depend on community-written drivers because most phone hardware ships with proprietary, Android-oriented firmware.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="/url?opi=89978449&q=CAESlQEBxCJF14IGKNpqqE0w2L_GjUJX2t_HRRxGANhJ0cPTwn4U9eMdjYYtDfpRdTSUr2kr_QIKKFi3e4RrPO_sPoP-VLLqx-gbMVojNTmgBewWTROwNFB5zkh3WzsnI4KgEgOY0MXyvGEISGXCZn0geB3Hd9nPEG80HDtnG_BOvbK189Xwgvy_15zEKflABDB1cFuavyX4Kg&sa=U&uoh=3&ved=2ahUKEwiGg8PrhLuYAxWVmO4BHfmWDLYQFnoECAgQAg&usg=AOvVaw3q-Z1UXoPTt4AyY38oMFf6">Understanding WebAssembly text format - MDN Web Docs</a></li>
-<li><a href="/url?opi=89978449&q=CAEScwHEIkXXMb0UqACt4M6551ahTYnITndo7_v3Qs3dMKRL3-i93uXxZ5fd-I5_cr2pb5OtzOVzsmVAURulvULIokIIvxO8Ks9SNFVZ5-_b03jWc1AHVpHVb5_tLnhxCKjHsuOYOUUrLAFAJ5p6ezcBcQiYq5c&sa=U&uoh=3&ved=2ahUKEwiGg8PrhLuYAxWVmO4BHfmWDLYQFnoECAwQAg&usg=AOvVaw0LSKAxuQmDVAd3rN6GUZ53">Text Format — WebAssembly 3.0 (2026-11-25)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Comparison_of_mobile_operating_systems">Comparison of mobile operating systems - Wikipedia</a></li>
+<li><a href="https://pine64.org/devices/pinephone/">PinePhone - PINE64</a></li>
+<li><a href="https://www.ubuntu-touch.io/">Ubuntu Touch • Linux mobile OS that gives you pure freedom</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were largely positive but split on the premise: pcwalton drew a substantive parallel to GCC's GIMPLE, noting that GCC deliberately made its SSA IR look like a subset of C, unlike LLVM IR. gavinray countered that WAT is an IR not meant for human authorship, yet conceded the genuine value lies in going backwards from WAT to a high-level language, while julesrms welcomed any escape from the parenthesis syntax and pyrolistical wondered whether Wax could be used to transpile back to Zig.
+**Discussion**: Sentiment was broadly sympathetic to the idea but skeptical about feasibility. One commenter argued a third OS is pointless unless the major platforms open their APIs so third-party apps get the same access, while another countered that many small, distinct systems following shared open protocols could interoperate instead of each needing traction alone. A recurring theme was that an open-source Linux phone with a full app ecosystem is the real goal, and that the blocker is hardware drivers and the lack of a manufacturer willing to enable it.
 
-**Tags**: `#WebAssembly`, `#compilers`, `#programming languages`, `#syntax design`, `#developer tools`
+**Tags**: `#mobile-os`, `#platform-competition`, `#open-source`, `#linux-mobile`, `#app-ecosystems`
 
 ---
 
 <a id="item-12"></a>
-## [Darling Details Steam and WebKit Progress, Eyes Mac OS 9](https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9/) ⭐️ 7.0/10
+## [Brazil Orders Google to Pay for AI Fake Doctor Videos on YouTube](https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/) ⭐️ 6.0/10
 
-The Darling project published a blog post describing progress on running macOS applications such as Steam through WebKit-related work, and outlining a long-term road toward Mac OS 9 compatibility on Linux. Darling aims to do for macOS software what Wine does for Windows, so better WebKit and Steam support could widen the range of macOS apps and games that Linux users can run without a virtual machine. The Mac OS 9 goal, while far off, signals ambition to support classic Mac software beyond modern macOS. The post frames Mac OS 9 as a long-term goal rather than a near-term deliverable, and Darling remains a compatibility layer rather than a virtual machine; most GUI applications are still not fully supported. Mac OS 9 is an entirely different operating system from Mac OS X with far less documentation, making that part of the roadmap especially difficult.
+A Brazilian court has ordered Google to pay damages over AI-generated content on YouTube that presented fake doctors, reportedly including fabricated testimonials for medical treatments. The ruling makes the platform, rather than only the uploaders, financially liable for hosting the material. The case sets a precedent that could force large platforms to invest far more in detecting synthetic media, since liability now attaches to hosting rather than just to creating the content. It also signals that regulators outside the US and EU are willing to impose hard financial consequences for AI-driven medical misinformation. Reporting on the decision leaves several specifics unclear, including the size of the award, how many users were affected, and what the judge characterized as organized fraud. The underlying problem is detection: commenters note that obviously synthetic channels with hundreds of thousands of views slip past YouTube's systems while genuine creators sometimes get wrongly flagged.
 
-hackernews · LubosD · Dec 4, 18:28 · [Discussion](https://news.ycombinator.com/item?id=50764816)
+hackernews · gnabgib · Dec 5, 21:20 · [Discussion](https://news.ycombinator.com/item?id=50777949)
 
-**Background**: Darling is an open-source macOS compatibility layer for Linux, often described as Wine for macOS: it provides alternative implementations of macOS libraries and frameworks so applications can run without a virtual machine. WebKit is Apple's browser engine framework, used by Safari and by applications that embed web content, so supporting it is important for complex macOS apps. Mac OS 9 is Apple's classic pre-Unix operating system, distinct from Mac OS X/macOS, which makes compatibility work fundamentally different.
+**Background**: AI-generated video and voice tools have become cheap and convincing enough that scammers can fabricate entire personas, including supposedly licensed physicians recommending products or clinics. Most major platforms moderate such content after the fact through a mix of automated classifiers and human review, and they have historically argued they are intermediaries rather than publishers. Brazil's consumer protection and civil liability frameworks, which can hold companies accountable for harm caused through their services, are increasingly being applied to online platforms.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Darling_(software)">Darling (software) - Wikipedia</a></li>
-<li><a href="https://www.darlinghq.org/">Darling | macOS translation layer for Linux</a></li>
-<li><a href="https://github.com/darlinghq/darling">GitHub - darlinghq/darling: Darwin/macOS emulation layer for ... Darling Project - GitHub Build instructions - Darling Docs How Darling Enables Running macOS Software on Linux for ... Darling Turns to AI to Accelerate macOS Compatibility on Linux</a></li>
+**Discussion**: Commenters broadly agreed that platform moderation is failing, noting that YouTube's recommendation surfaces obviously fake channels while legitimate science creators get mistakenly flagged as AI. Several argued it should simply be illegal for AI-generated personas to give testimonials, and others felt the story raised more questions than it answered about the scale of the fraud and the size of the penalty, while one Brazil-based commenter expressed confidence that the government will actually collect.
 
-</ul>
-</details>
-
-**Discussion**: Commenters welcomed Darling's new AI policy after recent governance turmoil, including a maintainer departure over AI disagreements, and some are excited about eventually surpassing macOS for running Mac apps. Others questioned why macOS Steam on Linux matters—seeing it as a possible first step toward macOS-only games—or expressed interest in iOS development, while several were skeptical that Mac OS 9 compatibility is feasible given how different and poorly documented it is.
-
-**Tags**: `#Darling`, `#macOS compatibility`, `#Linux`, `#WebKit`, `#Steam`
+**Tags**: `#AI misinformation`, `#content moderation`, `#platform regulation`, `#YouTube`, `#Brazil`
 
 ---
 
 <a id="item-13"></a>
-## [Jensen Huang pressed by US senators over Nvidia AI chip smuggling to China](https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss) ⭐️ 7.0/10
+## [OpenBridge: an open design standard for industrial and maritime UIs](https://www.openbridge.no/) ⭐️ 5.0/10
 
-Nvidia CEO Jensen Huang appeared at a tense US Senate hearing where lawmakers questioned him about AI chips being smuggled into China, about his alleged affair with a woman described as a Chinese spy, and about related national security concerns. Huang acknowledged that AI chips had been smuggled into China. The hearing puts the world's most valuable chipmaker at the center of US-China technology tensions, and could intensify pressure for tighter export-control enforcement and new restrictions on advanced AI accelerators. Any policy shift stemming from it would affect Nvidia's revenue outlook, its customers and the wider global AI hardware supply chain. The public grilling combined two distinct lines of questioning — physical diversion of export-controlled chips and unproven personal allegations — which is unusual for a corporate earnings-driven story. Details on how the smuggling allegedly occurred, which chip models were involved, and what enforcement action may follow were not spelled out in the initial report.
+OpenBridge, an open-source design system and guideline for building interfaces used in maritime and industrial workplaces, was surfaced on Hacker News and drew about 110 points and 14 comments. The project publishes Figma-based component libraries, design manuals and Storybook resources aimed at making control-room and bridge software safer and more consistent. Industrial and maritime software is usually built by equipment vendors with little shared design language, so a common open standard could reduce operator error and speed up development across the sector. It also matters because these interfaces are safety-critical: the same screens are used by crews under time pressure and in poor visibility conditions. The kit is released as an open design toolkit with Figma resources and Storybook components rather than a ready-to-run application, and a four-level brightness model (night, dark, light, bright) is among its most cited features. Commenters noted there is no full "kitchen sink" demo page, and several found the project's own website to behave poorly on small screens.
 
-rss · BBC Business · Dec 4, 12:41
+hackernews · starkparker · Dec 5, 21:31 · [Discussion](https://news.ycombinator.com/item?id=50778049)
 
-**Background**: The United States has progressively restricted exports of advanced AI chips to China, arguing that top-tier accelerators could aid military and surveillance applications. Nvidia, which dominates the market for AI training hardware, has repeatedly redesigned products to fit within those rules while China remains a major market for it. Smuggling concerns have grown as demand for restricted chips remains high inside China, and US lawmakers have pushed for stricter enforcement and verification.
+**Background**: Design systems are shared sets of components, typography, spacing and usage rules that keep many screens and teams visually and behaviourally consistent; familiar examples are Google's Material Design or IBM's Carbon. OpenBridge applies the same idea to industrial and maritime consoles, where displays must stay legible in bright sunlight or at night and where icons need to be understood instantly. Maritime bridges and plant control rooms increasingly rely on software displays instead of dedicated physical gauges.
 
-**Tags**: `#Nvidia`, `#AI chips`, `#export controls`, `#China`, `#national security`
+<details><summary>References</summary>
+<ul>
+<li><a href="https://www.openbridge.no/">OpenBridge | Industrial User Interface design system</a></li>
+<li><a href="https://www.openbridge.no/design">Design | Explore Design Resources — OpenBridge</a></li>
+
+</ul>
+</details>
+
+**Discussion**: Sentiment was mixed but engaged: one commenter praised the clear iconography, careful spacing and unusually well-thought-out four brightness levels, noting most UIs stop at light and dark. Another raised a classic HCI concern that touchscreen controls can be less effective than physical knobs and levers under stress, citing a Navy collision investigation where an on-screen lever contributed to the wrong console being in control, while others complained about the site's broken mobile menus and overlapping dropdowns.
+
+**Tags**: `#design-systems`, `#industrial-ui`, `#hci`, `#ux`, `#accessibility`
 
 ---
 
 <a id="item-14"></a>
-## [Guide to finding and upgrading SSH and PGP keys to P-256, Ed25519 and Curve25519](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) ⭐️ 6.0/10
+## [MI6 chief warns AI poses 'catastrophic risks' as Russian cognitive warfare nears home](https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning) ⭐️ 5.0/10
 
-Security developer Seth Larson published a practical how-to on sethmlarson.dev explaining how to inventory existing SSH and PGP keys and migrate them to modern elliptic-curve algorithms such as P-256, Ed25519 and Curve25519. The post walks through locating key material on a machine (including scanning ~/.ssh) and replacing legacy keys, and it drew a Hacker News discussion that added important operational caveats. Many developers still hold RSA keys generated years ago, and moving to 256-bit elliptic-curve keys reduces key sizes while keeping roughly 128-bit security levels, so a clear migration recipe matters for anyone maintaining SSH access or signed releases. Because key rotation touches authentication, signing, agent tooling and even web token headers, the guide's advice ripples across everyday developer workflows rather than being a purely academic exercise. The guide covers inventorying keys with tools like ssh-keygen and replacing both SSH user keys and PGP keys with elliptic-curve equivalents. Commenters flagged limitations the article does not fully address: ssh-agent only lists currently loaded keys, iOS terminal apps and hardware tokens that generate keys in the Secure Enclave support only P-256, and larger signature sizes can blow past the 8 KB HTTP header limit for JWT cookies.
+Blaise Metreweli, the head of Britain's foreign intelligence agency MI6, warned that artificial intelligence carries "potentially catastrophic risks" and highlighted greater Russian use of cognitive warfare. In her speech she said war is "spreading into new dimensions", including space and below ground, and that "the frontline has edged ever closer to home, with drones, sabotage, assassination plots, cyber and cognitive warfare designed to divide us and disrupt our democracies", while calling for humans to retain agency over AI. The remarks place AI risk squarely within national-security policy rather than academic debate, signalling that intelligence agencies now treat AI-enabled disinformation, cyber operations and autonomous systems as core threats. For the AI and security community, the emphasis on preserving human agency suggests coming scrutiny of how model capabilities, open access and information ecosystems could be exploited by state actors. The warning was framed in broad strategic terms and offered no technical specifics, threat attribution evidence or proposed regulatory mechanisms, and the call to keep humans "in the loop" was not tied to any concrete policy instrument. Metreweli grouped AI with a cluster of asymmetric threats — drones, sabotage, assassination plots, cyber and cognitive warfare — rather than treating it as a stand-alone technology risk.
 
-hackernews · lumpa · Dec 4, 22:28 · [Discussion](https://news.ycombinator.com/item?id=50767789)
+rss · The Guardian World · Dec 5, 13:49
 
-**Background**: Elliptic-curve cryptography (ECC) achieves comparable security to RSA with much shorter keys: P-256 (also called secp256r1 or prime256v1), recommended by NIST, is the most widely deployed curve and provides roughly 128 bits of security, while Ed25519 is a Schnorr-based signature scheme defined in RFC 8032 and Curve25519/X25519 is Daniel J. Bernstein's curve used for Diffie–Hellman key exchange. In SSH, Ed25519 keys are used for authentication signatures rather than encryption, whereas Curve25519 is used for the key exchange that establishes the session. PGP keys, by contrast, are used for signing and encrypting messages and software artifacts, so the upgrade path differs between the two toolchains.
+**Background**: MI6, formally the Secret Intelligence Service, is the UK's foreign intelligence agency, and its chief is traditionally referred to by the codename "C"; Metreweli is the first woman to lead the organisation. Cognitive warfare refers to military and influence activities that target how people think rather than what they physically control, using propaganda, disinformation and cyber tools to distort perception and decision-making. Analysts such as the Institute for the Study of War describe cognitive warfare as a long-standing element of Russian strategy, extending well beyond tactical-level disinformation. Rapid advances in generative AI have raised concerns that such campaigns can be produced faster, cheaper and at far greater scale.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://ecdsa.com/curves/p-256">P-256 elliptic curve: parameters and OIDs — ECDSA.com</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Curve25519">Curve 25519 - Wikipedia</a></li>
-<li><a href="https://www.rfc-editor.org/info/rfc8032/">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA ...</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cognitive_warfare">Cognitive warfare - Wikipedia</a></li>
+<li><a href="https://understandingwar.org/research/cognitive-warfare/a-primer-on-russian-cognitive-warfare/">A Primer on Russian Cognitive Warfare | ISW</a></li>
+<li><a href="https://innovationhub-act.org/wp-content/uploads/2023/12/CW-article-Claverie-du-Cluzel-final_0.pdf">The Cognitive Warfare Concept</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters pushed back on parts of the advice: one noted that ssh-agent only reports loaded keys and suggested scanning ~/.ssh/*.pub with ssh-keygen -lf instead, another pointed out that Secure Enclave-backed iOS apps and hardware keys only support P-256, and a third argued that Ed25519 authentication keys do not need upgrading since they are not used for encryption. Others warned that tooling has not caught up and that larger signatures can break 8 KB JWT header limits, and one reminded readers not to forget server host keys under /etc/ssh or C:\ProgramData\ssh.
-
-**Tags**: `#SSH`, `#cryptography`, `#key-management`, `#PGP`, `#security`
-
----
-
-<a id="item-15"></a>
-## [Thunderbird reorganizes into Thunderbird Technologies Corporation](https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/) ⭐️ 6.0/10
-
-The Thunderbird project announced on its official blog that it is reorganizing into a new entity called Thunderbird Technologies Corporation, framing the move as the start of its "next chapter." The post is an organizational and governance announcement rather than a product release, and it does not disclose technical changes to the desktop client itself. Thunderbird remains one of the most widely used open-source email clients, so formalizing its corporate structure signals a more commercial direction — likely including paid services — that could shape how the project is funded and governed for years. Because it is a long-standing Mozilla-adjacent project, decisions about monetization and scope are watched closely by users who rely on it as a free, local IMAP client. The announcement is a corporate reorganization rather than a technical milestone, and no concrete details on pricing, licensing, or roadmap commitments were included in the material reviewed. The community reaction focused heavily on whether the new structure will lead to a bundled Thunderbird email service and to feature bloat in the desktop client.
-
-hackernews · abraham · Dec 4, 18:12 · [Discussion](https://news.ycombinator.com/item?id=50764602)
-
-**Background**: Thunderbird is a free, open-source email, calendar and newsgroup client that originated at Mozilla and has been developed since 2020 by MZLA Technologies Corporation, a subsidiary of the Mozilla Foundation, which allowed the project to accept donations and explore revenue beyond pure volunteer work. In recent years the project expanded beyond the desktop, shipping a Thunderbird app for Android that is based on the open-source K-9 Mail client, whose maintainers joined the Thunderbird team. A move to a differently named corporation is therefore a further step in a multi-year shift from a pure volunteer project toward a funded, product-oriented organization.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Mozilla_Foundation">Mozilla Foundation - Wikipedia</a></li>
-<li><a href="https://www.thunderbird.net/en-US/about/">Who We Are — Thunderbird</a></li>
-
-</ul>
-</details>
-
-**Discussion**: The roughly 97-comment Hacker News thread was largely skeptical: users pushed back against being nudged toward a Thunderbird email service ("just let me use the client to check my IMAP mail"), worried that each release will add bloatware, and asked which open-source client to migrate to. Others challenged the framing of the Android app as a new product, noting it is essentially a soft fork of K-9 Mail, while one commenter complained about regressions such as poor search, random freezes and loss of convenience, and another wondered when someone would fork Thunderbird and use AI to refactor and fix issues.
-
-**Tags**: `#thunderbird`, `#open-source`, `#email-client`, `#mozilla`, `#organizational-change`
-
----
-
-<a id="item-16"></a>
-## [Unconfirmed Rumor Claims ECC P-256 Is Broken, Sparking Crypto Debate](https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html) ⭐️ 6.0/10
-
-A Hacker News thread discussing Bruce Schneier's post on NSA post-quantum guidance has amplified an unconfirmed rumor that ECC P-256 has been broken, attracting 234 upvotes and 99 comments. As of the discussion, no official statement, technical paper, or demonstrated attack has confirmed the claim. If true, a practical break of P-256 would undermine a huge amount of deployed public-key infrastructure, including TLS, code signing, and cryptocurrency wallets. But the current claim appears to be inference from NSA guidance rather than confirmed cryptanalysis, so it should be treated as a serious but unverified rumor. Commenters noted that NSA's CNSA guidance excludes P-256 along with X25519/Curve25519/Ed25519 while not singling out RSA, but P-256 was already excluded from CNSA 1.0 in 2015, so the exclusion is not new evidence. One speculative explanation in the thread is a hypothetical n^(1/3) algorithm for the elliptic-curve discrete logarithm, which would reduce P-256's roughly 128-bit security level to about 85 bits.
-
-hackernews · arto · Dec 4, 21:25 · [Discussion](https://news.ycombinator.com/item?id=50767100)
-
-**Background**: Elliptic curve cryptography relies on the difficulty of the elliptic-curve discrete logarithm problem, and P-256 is a widely standardized NIST curve used in TLS, operating systems, and many other security protocols. A curve is considered "broken" if an attacker can recover private keys with a feasible algorithm rather than brute force. CNSA 2.0 is the NSA's Commercial National Security Algorithm Suite for national security systems, and it recommends transitioning to post-quantum cryptography while excluding certain older algorithms. The rumor appears to have grown out of reading the NSA's exclusion list as evidence of a new cryptanalytic breakthrough.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic-curve cryptography - Wikipedia</a></li>
-<li><a href="https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken">Is NIST P-256 Broken? Security Risks and What Comes Next ...</a></li>
-<li><a href="https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin">NSA encryption warning flags elliptic curves as bitcoin hits ...</a></li>
-
-</ul>
-</details>
-
-**Discussion**: The Hacker News discussion is largely skeptical: commenters respect Bruce Schneier but criticize vague leaking of rumors from unofficial sources and call for explicit official statements if P-256's security is genuinely affected. Some speculate about a nation-state-level n^(1/3) discrete-log algorithm, while others point out that P-256's exclusion merely repeats CNSA 1.0 policy dating back to 2015.
-
-**Tags**: `#cryptography`, `#elliptic-curve`, `#NSA`, `#post-quantum`, `#security-rumor`
-
----
-
-<a id="item-17"></a>
-## [CHUMPS Brings Volumetric Capture Into Open Source](https://ritmps.github.io/chumps/) ⭐️ 6.0/10
-
-An open-source volumetric capture project called CHUMPS, hosted at ritmps.github.io/chumps, was submitted to Hacker News and reached roughly 112 points of community attention. The project publishes its approach to turning real-world subjects into 3D digital assets as openly available code rather than a proprietary pipeline. Volumetric capture has mostly been the domain of well-funded studios using commercial multi-camera rigs, so an open-source implementation lowers the barrier for independent developers, researchers and VR/3D reconstruction hobbyists. It also gives the computer-vision community a transparent, inspectable reference for building reproducible capture pipelines instead of black-box vendor tools. The project is published as a web-hosted open-source release at ritmps.github.io/chumps, and the news item carries no evidence of a specific benchmark, hardware rig or dataset claim. As with most volumetric pipelines, practical usefulness will depend on the input capture setup, camera calibration quality and the compute needed for reconstruction.
-
-hackernews · bongoherbert · Dec 4, 18:01 · [Discussion](https://news.ycombinator.com/item?id=50764457)
-
-**Background**: Volumetric capture converts a person, object or space into 3D digital data that can be viewed from any angle, typically by filming the subject from many viewpoints at once and reconstructing the geometry with computer-vision techniques. This differs from ordinary video or 2D photography because the output is a true three-dimensional representation suitable for VR, AR and free-viewpoint playback. Such systems usually rely on multi-camera arrays, depth sensors like LiDAR or time-of-flight cameras, and photogrammetry or multi-view stereo algorithms to fuse the captured data into a coherent model.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.makeuseof.com/what-is-volumetric-capture-and-how-does-it-work/">What Is Volumetric Capture and How Does It Work?</a></li>
-<li><a href="https://www.sony.com/en/SonyInfo/technology/stories/entries/Volumetric_Capture/">Volumetric Capture Technology That Goes... - Sony Group Portal</a></li>
-<li><a href="https://tarheels.live/comp523groupg/">Volumetric Capture – COMP 523 GROUP G</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#volumetric capture`, `#open source`, `#3D reconstruction`, `#computer vision`, `#Hacker News`
-
----
-
-<a id="item-18"></a>
-## [Facepunch is rewriting Rust onto its own C# engine with a Vulkan-only renderer](https://rust.facepunch.com/news/skin-deep#RustEngine) ⭐️ 6.0/10
-
-Facepunch announced in a blog post ("Skin Deep") that the survival game Rust is being moved off Unity and rebuilt on an in-house engine written in C#, with the team noting that the only graphics API it supports is Vulkan. The game was already written in C#, but previously sat on top of Unity's C# abstractions; it will now run on Facepunch's own engine and rendering stack. Rust is one of the most prominent long-running multiplayer titles on Steam, so a well-known studio leaving Unity for a bespoke engine is a notable signal for game developers weighing engine lock-in against the cost of owning their own technology. The decision to target Vulkan only, rather than a Direct3D 12 / Metal / Vulkan split, also makes the project an interesting test case for how viable a single low-level cross-platform API is in production on Windows. Commenters highlighted the Vulkan-only choice as the most noteworthy technical detail: dropping Direct3D 12 on Windows and Metal on macOS simplifies the renderer implementation but raises questions about macOS support and about whether Vulkan drivers are mature enough to be a safe default on Windows. It is also still unclear how much code was salvaged from the Unity version versus rewritten, and what long-term design rationale drove the move.
-
-hackernews · flykespice · Dec 4, 18:57 · [Discussion](https://news.ycombinator.com/item?id=50765213)
-
-**Background**: Vulkan is a cross-platform, open-standard low-level graphics and compute API maintained by the Khronos Group, first announced at GDC 2015 and derived from AMD's Mantle; it gives developers much finer control over the GPU than older APIs like OpenGL and Direct3D 11, and is roughly comparable to Apple's Metal and Microsoft's Direct3D 12. Unity, by contrast, is a general-purpose commercial engine that wraps platform APIs behind C# scripting abstractions, letting studios ship on many platforms without writing their own renderer. Writing a custom engine in C# means Facepunch keeps the language and tooling its team already knows while removing the engine vendor from the stack.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Vulkan_graphics_API">Vulkan graphics API</a></li>
-<li><a href="https://vulkan.org/">Home | Vulkan | Cross platform 3D Graphics</a></li>
-<li><a href="https://developer.nvidia.com/vulkan">Vulkan Open Standard Modern GPU API | NVIDIA Developer</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Hacker News commenters were broadly positive about the move and about C# itself, with one calling it a well-designed language with a strong ecosystem and wishing more interesting projects used it. The main technical debate centered on the Vulkan-only renderer, read either as evidence that Vulkan is now mature enough to be a sane Windows default or as a simpler-implementation trade-off Facepunch accepted; others wanted to know the porting methodology and how much of the Unity codebase survived.
-
-**Tags**: `#game-development`, `#csharp`, `#vulkan`, `#game-engine`, `#unity`
-
----
-
-<a id="item-19"></a>
-## [Artist Pen-Plots Bitcoin's secp256k1 Elliptic Curve](https://harmonique.one/posts/i-pen-plotted-secp256k1-bitcoin-s-elliptic-curve) ⭐️ 6.0/10
-
-An artist published a series of pen-plotted artworks visualizing secp256k1, the elliptic curve that underpins Bitcoin's signatures, and made prints available for purchase. The post pairs the drawings with the history of why secp256k1 was chosen over NIST's officially recommended P-256 curve. The project turns an abstract cryptographic object into something tangible, giving non-specialists an entry point into elliptic-curve cryptography and the long-running debate over trust in standardized curve parameters. It also drew a knowledgeable Hacker News thread that corrected common misconceptions about "backdoored curves." The plots render the curve's points in a way that mixes faithful mathematical structure with deliberate artistic interpretation, and the artist says secp256k1 was picked precisely because its constants are more "curious" than those of other curves. Commenters noted that prints are actually offered, and one reader described turning related elliptic-curve art into sterling silver pins.
-
-hackernews · futurecat · Dec 4, 16:47 · [Discussion](https://news.ycombinator.com/item?id=50763308)
-
-**Background**: secp256k1 is the specific elliptic curve Bitcoin uses for its ECDSA signing keys; elliptic-curve cryptography is considered secure because point multiplication is easy while reversing it (the discrete logarithm problem) is believed to be infeasible for well-chosen curves. NIST's P-256 curve contains a constant derived from a seed the NSA supplied without explanation, which fueled long-standing suspicion among cryptographers. Separately, Dual_EC_DRBG was a NIST-standardized random number generator that was later shown to be vulnerable to a backdoor for anyone holding a corresponding private key.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://harmonique.one/posts/i-pen-plotted-secp256k1-bitcoin-s-elliptic-curve">I pen plotted secp 256 k 1 (Bitcoin's elliptic curve ) | Harmonique by</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Dual_EC_DRBG">Dual_EC_DRBG - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic-curve cryptography - Wikipedia</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters were largely appreciative, with one sharing silver pins they had cast from Hajouji and Trettel's related elliptic-curve art and another asking which parts of the images are mathematics and which are artistic license. Security expert tptacek pushed back on the framing, noting that Dual EC is not a curve at all but a public-key-keyed random number generator, that no backdoored curves are known, and that such fears are not why Bitcoin uses secp256k1.
-
-**Tags**: `#cryptography`, `#secp256k1`, `#data-visualization`, `#bitcoin`, `#elliptic-curves`
+**Tags**: `#AI safety`, `#cybersecurity`, `#cognitive warfare`, `#national security`, `#geopolitics`
 
 ---
 
